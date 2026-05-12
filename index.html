@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKGLASS • Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#020617;
+overflow-x:hidden;
+color:white;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-3;
+}
+
+.bg{
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left,rgba(0,229,255,0.15),transparent 25%),
+radial-gradient(circle at bottom right,rgba(255,215,0,0.18),transparent 25%),
+linear-gradient(135deg,#020617,#081224,#0f172a,#020617);
+z-index:-2;
+}
+
+.glow{
+position:fixed;
+width:500px;
+height:500px;
+border-radius:50%;
+filter:blur(140px);
+opacity:0.25;
+z-index:-1;
+animation:float 8s infinite ease-in-out;
+}
+
+.g1{
+background:#00e5ff;
+top:-120px;
+left:-120px;
+}
+
+.g2{
+background:#ffd700;
+bottom:-120px;
+right:-120px;
+animation-delay:2s;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0px);}
+50%{transform:translateY(40px);}
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.03);
+backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(255,255,255,0.08);
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:16px;
+}
+
+.logo-box{
+width:64px;
+height:64px;
+border-radius:22px;
+background:linear-gradient(135deg,#00e5ff,#00b4ff,#ffd700);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:#020617;
+font-weight:900;
+box-shadow:0 0 40px rgba(0,229,255,0.4);
+}
+
+.logo h1{
+font-family:'Orbitron',sans-serif;
+font-size:28px;
+letter-spacing:2px;
+}
+
+.logo p{
+font-size:11px;
+color:#cbd5e1;
+letter-spacing:2px;
+margin-top:3px;
+}
+
+nav{
+display:flex;
+gap:30px;
+align-items:center;
+}
+
+nav a{
+text-decoration:none;
+color:#dbeafe;
+font-size:14px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00e5ff;
+}
+
+.btn-top{
+padding:14px 24px;
+border-radius:18px;
+background:linear-gradient(135deg,#00e5ff,#00b4ff);
+color:#020617;
+font-weight:800;
+text-decoration:none;
+box-shadow:0 0 30px rgba(0,229,255,0.4);
+}
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1.1fr 1fr;
+align-items:center;
+padding:120px 70px 60px;
+gap:60px;
+}
+
+.tag{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:12px 20px;
+border-radius:999px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+margin-bottom:30px;
+backdrop-filter:blur(10px);
+}
+
+.hero h2{
+font-family:'Orbitron',sans-serif;
+font-size:78px;
+line-height:1;
+margin-bottom:30px;
+text-transform:uppercase;
+}
+
+.hero h2 span{
+background:linear-gradient(135deg,#00e5ff,#ffd700);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+color:#cbd5e1;
+max-width:700px;
+}
+
+.actions{
+display:flex;
+gap:18px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.btn-main{
+padding:18px 34px;
+border-radius:22px;
+background:linear-gradient(135deg,#ffd700,#ffae00);
+color:#020617;
+font-weight:800;
+text-decoration:none;
+box-shadow:0 0 40px rgba(255,215,0,0.35);
+}
+
+.btn-ghost{
+padding:18px 34px;
+border-radius:22px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+color:white;
+text-decoration:none;
+font-weight:700;
+backdrop-filter:blur(12px);
+}
+
+.hero-visual{
+position:relative;
+}
+
+.car-card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:40px;
+padding:20px;
+backdrop-filter:blur(20px);
+box-shadow:0 30px 80px rgba(0,0,0,0.5);
+transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);
+transition:0.5s;
+}
+
+.car-card:hover{
+transform:perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1.02);
+}
+
+.car-card img{
+width:100%;
+height:520px;
+object-fit:cover;
+border-radius:28px;
+}
+
+.floating-box{
+position:absolute;
+padding:18px 22px;
+border-radius:24px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+box-shadow:0 20px 40px rgba(0,0,0,0.35);
+animation:float 5s infinite ease-in-out;
+}
+
+.fb1{
+top:-30px;
+right:-20px;
+}
+
+.fb2{
+bottom:-20px;
+left:-20px;
+animation-delay:2s;
+}
+
+.floating-box h3{
+font-size:26px;
+color:#00e5ff;
+margin-bottom:6px;
+}
+
+.stats{
+padding:40px 70px 100px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+}
+
+.stat{
+background:rgba(255,255,255,0.05);
+border-radius:30px;
+padding:34px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+transition:0.4s;
+}
+
+.stat:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(0,229,255,0.15);
+}
+
+.stat i{
+font-size:34px;
+margin-bottom:18px;
+color:#00e5ff;
+}
+
+.stat h3{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.section{
+padding:120px 70px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-family:'Orbitron',sans-serif;
+font-size:56px;
+margin-bottom:16px;
+}
+
+.section-title p{
+max-width:800px;
+margin:auto;
+line-height:1.8;
+color:#cbd5e1;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:28px;
+}
+
+.card{
+position:relative;
+overflow:hidden;
+border-radius:34px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:36px;
+backdrop-filter:blur(18px);
+transition:0.5s;
+}
+
+.card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,transparent,rgba(0,229,255,0.08),transparent);
+transform:translateX(-100%);
+transition:0.6s;
+}
+
+.card:hover::before{
+transform:translateX(100%);
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.02);
+box-shadow:0 30px 60px rgba(0,0,0,0.35);
+}
+
+.card-icon{
+width:90px;
+height:90px;
+border-radius:28px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:36px;
+background:linear-gradient(135deg,#00e5ff,#ffd700);
+color:#020617;
+margin-bottom:26px;
+}
+
+.card h3{
+font-size:28px;
+margin-bottom:16px;
+}
+
+.card p{
+line-height:1.8;
+color:#cbd5e1;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:22px;
+}
+
+.gallery img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:28px;
+transition:0.5s;
+filter:brightness(0.8);
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+filter:brightness(1);
+}
+
+.cta{
+margin:100px 70px;
+padding:70px;
+border-radius:40px;
+background:linear-gradient(135deg,rgba(0,229,255,0.1),rgba(255,215,0,0.1));
+border:1px solid rgba(255,255,255,0.08);
+text-align:center;
+backdrop-filter:blur(20px);
+}
+
+.cta h2{
+font-family:'Orbitron',sans-serif;
+font-size:58px;
+margin-bottom:20px;
+}
+
+.cta p{
+max-width:900px;
+margin:auto;
+line-height:1.8;
+color:#dbeafe;
+font-size:18px;
+}
+
+.cta a{
+display:inline-block;
+margin-top:34px;
+padding:20px 40px;
+border-radius:22px;
+background:linear-gradient(135deg,#00e5ff,#00b4ff);
+color:#020617;
+font-weight:900;
+text-decoration:none;
+font-size:18px;
+box-shadow:0 0 40px rgba(0,229,255,0.35);
+}
+
+footer{
+padding:40px;
+text-align:center;
+color:#94a3b8;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+@media(max-width:1100px){
+.hero{
+grid-template-columns:1fr;
+}
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+.hero h2{
+font-size:56px;
+}
+}
+
+@media(max-width:768px){
+header,
+.hero,
+.stats,
+.section{
+padding-left:20px;
+padding-right:20px;
+}
+nav{
+display:none;
+}
+.hero h2{
+font-size:40px;
+}
+.stats{
+grid-template-columns:1fr;
+}
+.cta{
+margin:40px 20px;
+padding:40px 24px;
+}
+.cta h2{
+font-size:38px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="bg"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<header>
+
+<div class="logo">
+<div class="logo-box">
+<i class="fa-solid fa-car-side"></i>
+</div>
+
+<div>
+<h1>BLACKGLASS</h1>
+<p>PREMIUM WINDOW FILM EXPERIENCE</p>
+</div>
+</div>
+
+<nav>
+<a href="#home">Início</a>
+<a href="#services">Serviços</a>
+<a href="#gallery">Galeria</a>
+<a href="#contact">Contato</a>
+<a href="#contact" class="btn-top">Orçamento</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div>
+<div class="tag">
+<i class="fa-solid fa-shield-halved"></i>
+Tecnologia • Estilo • Proteção
+</div>
+
+<h2>
+A NOVA ERA DO <span>INSULFILM</span>
+</h2>
+
+<p>
+Projetos automotivos, residenciais e comerciais com acabamento cinematográfico, proteção UV, redução térmica e estética premium. Um visual futurista para quem exige excelência.
+</p>
+
+<div class="actions">
+<a href="#contact" class="btn-main">
+<i class="fa-brands fa-whatsapp"></i>
+Solicitar orçamento
+</a>
+
+<a href="#services" class="btn-ghost">
+<i class="fa-solid fa-layer-group"></i>
+Ver serviços
+</a>
+</div>
+</div>
+
+<div class="hero-visual">
+
+<div class="floating-box fb1">
+<h3>99%</h3>
+<p>Proteção UV</p>
+</div>
+
+<div class="floating-box fb2">
+<h3>Premium</h3>
+<p>Acabamento Black Edition</p>
+</div>
+
+<div class="car-card">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat">
+<i class="fa-solid fa-car"></i>
+<h3>+8K</h3>
+<p>Veículos atendidos</p>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-building"></i>
+<h3>+600</h3>
+<p>Projetos residenciais</p>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-bolt"></i>
+<h3>24h</h3>
+<p>Atendimento rápido</p>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-award"></i>
+<h3>12 anos</h3>
+<p>Experiência profissional</p>
+</div>
+
+</section>
+
+<section class="section" id="services">
+
+<div class="section-title">
+<h2>SERVIÇOS PREMIUM</h2>
+<p>
+Películas de alto desempenho para veículos, imóveis e empresas com instalação profissional e acabamento impecável.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">
+<i class="fa-solid fa-car-side"></i>
+</div>
+<h3>Automotivo</h3>
+<p>
+Películas automotivas com visual esportivo, redução térmica e proteção total contra raios UV.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">
+<i class="fa-solid fa-house"></i>
+</div>
+<h3>Residencial</h3>
+<p>
+Conforto térmico, privacidade e elegância para casas, apartamentos e ambientes modernos.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">
+<i class="fa-solid fa-city"></i>
+</div>
+<h3>Comercial</h3>
+<p>
+Projetos corporativos sofisticados para fachadas, vitrines e escritórios de alto padrão.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="gallery">
+
+<div class="section-title">
+<h2>GALERIA BLACKGLASS</h2>
+<p>
+Um visual premium com acabamento impecável para transformar qualquer ambiente ou veículo.
+</p>
+</div>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+</section>
+
+<section class="cta" id="contact">
+<h2>TRANSFORME SEU VISUAL</h2>
+<p>
+Solicite agora um orçamento premium e descubra o nível BLACKGLASS de acabamento profissional.
+</p>
+
+<a href="#">
+<i class="fa-brands fa-whatsapp"></i>
+Falar no WhatsApp
+</a>
+</section>
+
+<footer>
+© 2026 BLACKGLASS EXPERIENCE • Design Futurista Premium
+</footer>
+
+<script>
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<90;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5)*0.4,
+dy:(Math.random()-0.5)*0.4
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle='rgba(255,255,255,0.6)';
+ctx.fill();
+
+p.x += p.dx;
+p.y += p.dy;
+
+if(p.x<0 || p.x>canvas.width) p.dx *= -1;
+if(p.y<0 || p.y>canvas.height) p.dy *= -1;
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
